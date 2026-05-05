@@ -1,0 +1,675 @@
+sss<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bolivia — Tierra de Contrastes</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Crimson+Pro:ital,wght@0,300;0,400;0,600;1,300&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --rojo: #C8202F; --amarillo: #F4C531; --verde: #1A7A3C;
+  --crema: #F9F4EC; --oscuro: #1C1410; --gris: #6B6560; --oro: #D4A017;
+}
+
+html { scroll-behavior: smooth; }
+body { font-family: 'Crimson Pro', Georgia, serif; background: var(--crema); color: var(--oscuro); overflow-x: hidden; }
+
+/* ─── VISTAS ─── */
+.vista { display: none; min-height: 100vh; }
+.vista.activa { display: block; }
+
+/* ─── NAV GLOBAL ─── */
+#nav-global {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 500;
+  background: rgba(28,20,16,0.92); backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(212,160,23,0.2);
+  padding: 0 2rem; height: 52px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.nav-logo { font-family: 'Playfair Display', serif; font-size: 1.1rem; color: var(--amarillo); font-weight: 700; cursor: pointer; letter-spacing: 1px; }
+.nav-home-btn { background: none; border: 1px solid rgba(212,160,23,0.4); color: rgba(249,244,236,0.7); font-family: 'Crimson Pro', serif; font-size: 0.75rem; letter-spacing: 2px; text-transform: uppercase; padding: 0.35rem 1rem; cursor: pointer; transition: all 0.2s; display: none; }
+.nav-home-btn:hover { background: var(--amarillo); color: var(--oscuro); border-color: var(--amarillo); }
+.nav-home-btn.visible { display: block; }
+
+/* ─── HERO HOME ─── */
+#hero {
+  height: 100vh; background: var(--oscuro);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  position: relative; overflow: hidden; padding-top: 52px;
+}
+.hero-pattern {
+  position: absolute; inset: 0;
+  background-image:
+    repeating-linear-gradient(45deg, transparent, transparent 40px, rgba(212,160,23,0.03) 40px, rgba(212,160,23,0.03) 41px),
+    repeating-linear-gradient(-45deg, transparent, transparent 40px, rgba(200,32,47,0.03) 40px, rgba(200,32,47,0.03) 41px);
+}
+.bandera { display: flex; margin-bottom: 2.5rem; border-radius: 2px; overflow: hidden; box-shadow: 0 0 40px rgba(244,197,49,0.15); opacity: 0; animation: fadeUp 0.8s ease 0.2s forwards; }
+.bandera span { display: block; width: 60px; height: 10px; }
+.b1 { background: var(--rojo); } .b2 { background: var(--amarillo); } .b3 { background: var(--verde); }
+#hero h1 { font-family: 'Playfair Display', serif; font-size: clamp(4rem, 10vw, 8rem); font-weight: 900; color: var(--crema); letter-spacing: -2px; line-height: 1; text-align: center; opacity: 0; animation: fadeUp 0.8s ease 0.4s forwards; }
+#hero h1 em { font-style: italic; color: var(--amarillo); }
+.hero-sub { font-size: 1rem; color: rgba(249,244,236,0.5); letter-spacing: 5px; text-transform: uppercase; margin-top: 1rem; opacity: 0; animation: fadeUp 0.8s ease 0.6s forwards; }
+.scroll-hint { position: absolute; bottom: 2rem; display: flex; flex-direction: column; align-items: center; gap: 8px; color: rgba(249,244,236,0.35); font-size: 0.7rem; letter-spacing: 3px; text-transform: uppercase; opacity: 0; animation: fadeUp 0.8s ease 1s forwards; }
+.scroll-line { width: 1px; height: 36px; background: linear-gradient(to bottom, rgba(249,244,236,0.35), transparent); animation: pulse 2s ease infinite; }
+
+/* ─── DATOS PAÍS ─── */
+.cifras-bar { background: linear-gradient(90deg, var(--rojo), var(--oscuro) 40%, var(--verde)); display: grid; grid-template-columns: repeat(5, 1fr); }
+.cifra { padding: 1.5rem 1rem; text-align: center; border-right: 1px solid rgba(255,255,255,0.08); }
+.cifra:last-child { border-right: none; }
+.cifra-num { font-family: 'Playfair Display', serif; font-size: 2rem; font-weight: 900; color: var(--amarillo); line-height: 1; }
+.cifra-label { font-size: 0.6rem; letter-spacing: 2px; text-transform: uppercase; color: rgba(249,244,236,0.4); margin-top: 4px; }
+
+/* ─── INTRO ─── */
+.intro-section { max-width: 780px; margin: 0 auto; padding: 5rem 2rem; text-align: center; }
+.eyebrow { font-size: 0.7rem; letter-spacing: 4px; text-transform: uppercase; color: var(--rojo); font-weight: 600; margin-bottom: 1rem; display: block; }
+.intro-section h2 { font-family: 'Playfair Display', serif; font-size: clamp(1.8rem, 3.5vw, 2.8rem); font-weight: 700; line-height: 1.2; margin-bottom: 1.5rem; }
+.intro-section p { font-size: 1.1rem; line-height: 1.9; color: var(--gris); font-weight: 300; }
+
+/* ─── GRID DPTOS ─── */
+.dptos-section { padding: 4rem 2rem 6rem; max-width: 1200px; margin: 0 auto; }
+.dptos-header { text-align: center; margin-bottom: 3rem; }
+.dptos-header h2 { font-family: 'Playfair Display', serif; font-size: clamp(2rem, 4vw, 3rem); font-weight: 700; }
+.grid-dptos { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 3px; background: rgba(28,20,16,0.1); border: 1px solid rgba(28,20,16,0.08); }
+.dpto-card {
+  background: white; position: relative; overflow: hidden;
+  cursor: pointer; transition: transform 0.3s ease, box-shadow 0.3s ease;
+  display: block;
+}
+.dpto-card:hover { transform: scale(1.025); z-index: 2; box-shadow: 0 12px 40px rgba(0,0,0,0.15); }
+.dpto-card:hover .dcard-overlay { opacity: 1; }
+.dpto-card:hover .dcard-emoji { transform: scale(1.12) rotate(-4deg); }
+.dpto-card:hover .dcard-arrow { transform: translateX(5px); }
+.dcard-bg { height: 190px; display: flex; align-items: center; justify-content: center; position: relative; }
+.dcard-overlay { position: absolute; inset: 0; opacity: 0; transition: opacity 0.3s; }
+.dcard-emoji { font-size: 5rem; position: relative; z-index: 1; transition: transform 0.3s ease; filter: drop-shadow(0 4px 12px rgba(0,0,0,0.15)); }
+.dcard-body { padding: 1.4rem; }
+.dcard-capital { font-size: 0.65rem; letter-spacing: 3px; text-transform: uppercase; color: var(--gris); margin-bottom: 0.35rem; }
+.dcard-name { font-family: 'Playfair Display', serif; font-size: 1.55rem; font-weight: 700; line-height: 1.1; margin-bottom: 0.6rem; }
+.dcard-desc { font-size: 0.92rem; color: var(--gris); line-height: 1.65; font-weight: 300; margin-bottom: 0.9rem; }
+.dcard-arrow { display: inline-flex; align-items: center; gap: 5px; font-size: 0.7rem; letter-spacing: 2px; text-transform: uppercase; color: var(--rojo); font-weight: 600; transition: transform 0.2s; }
+
+/* ─── BG COLORES TARJETAS ─── */
+.bg-chuquisaca { background: linear-gradient(135deg, #FDE8CC, #D4A870); }
+.bg-lapaz      { background: linear-gradient(135deg, #D4E8FF, #7AAAD0); }
+.bg-cochabamba { background: linear-gradient(135deg, #D4EDDA, #78C090); }
+.bg-oruro      { background: linear-gradient(135deg, #E8E0F5, #A090D8); }
+.bg-potosi     { background: linear-gradient(135deg, #F5E6D0, #C8A060); }
+.bg-tarija     { background: linear-gradient(135deg, #FFE4E4, #F09090); }
+.bg-santacruz  { background: linear-gradient(135deg, #E8F5E9, #80C890); }
+.bg-beni       { background: linear-gradient(135deg, #E0F7FA, #60C8D8); }
+.bg-pando      { background: linear-gradient(135deg, #E8F5E0, #88C860); }
+
+/* ─── VISTA DEPARTAMENTO ─── */
+#vista-dpto { padding-top: 52px; }
+.dpto-hero {
+  height: 65vh; min-height: 460px;
+  display: flex; align-items: flex-end; padding: 3.5rem;
+  position: relative; overflow: hidden;
+}
+.dpto-hero-icon { position: absolute; right: 6%; top: 50%; transform: translateY(-50%); font-size: 13rem; opacity: 0.18; }
+.dpto-hero-content { position: relative; z-index: 1; }
+.dpto-hero-eyebrow { font-size: 0.7rem; letter-spacing: 4px; text-transform: uppercase; font-weight: 600; margin-bottom: 0.7rem; }
+.dpto-hero h2 { font-family: 'Playfair Display', serif; font-size: clamp(3rem, 7vw, 6rem); font-weight: 900; color: var(--oscuro); line-height: 1; margin-bottom: 0.4rem; }
+.dpto-hero-cap { font-size: 1.05rem; color: var(--gris); font-weight: 300; }
+
+/* strip stats */
+.strip { display: flex; flex-wrap: wrap; }
+.strip-item { flex: 1; min-width: 120px; padding: 1.2rem 1.5rem; border-right: 1px solid rgba(255,255,255,0.12); }
+.strip-item:last-child { border-right: none; }
+.strip-label { font-size: 0.6rem; letter-spacing: 3px; text-transform: uppercase; opacity: 0.55; margin-bottom: 0.25rem; }
+.strip-val { font-family: 'Playfair Display', serif; font-size: 1.2rem; font-weight: 700; }
+
+/* contenido dpto */
+.dpto-content { max-width: 960px; margin: 0 auto; padding: 4.5rem 2rem; }
+.dpto-content h3 { font-family: 'Playfair Display', serif; font-size: 2rem; font-weight: 700; margin-bottom: 1.3rem; position: relative; padding-bottom: 0.9rem; }
+.dpto-content h3::after { content: ''; position: absolute; bottom: 0; left: 0; width: 55px; height: 3px; }
+.dpto-content p { font-size: 1.12rem; line-height: 1.88; color: var(--gris); font-weight: 300; margin-bottom: 1.4rem; }
+.divider { height: 1px; background: rgba(100,100,100,0.12); margin: 3rem 0; }
+
+/* fotos IA */
+.fotos-ia { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin: 2.5rem 0; }
+.foto-ia-wrap { position: relative; border-radius: 4px; overflow: hidden; aspect-ratio: 4/3; background: #f0ebe3; display: flex; align-items: center; justify-content: center; }
+.foto-ia-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.4s ease; }
+.foto-ia-wrap:hover img { transform: scale(1.04); }
+.foto-ia-loading { display: flex; flex-direction: column; align-items: center; gap: 10px; color: var(--gris); font-size: 0.85rem; }
+.spinner { width: 32px; height: 32px; border: 2px solid rgba(100,100,100,0.2); border-top-color: var(--gris); border-radius: 50%; animation: spin 0.9s linear infinite; }
+.foto-ia-label { position: absolute; bottom: 0; left: 0; right: 0; background: rgba(28,20,16,0.65); color: rgba(249,244,236,0.85); font-size: 0.7rem; letter-spacing: 1px; padding: 0.4rem 0.7rem; backdrop-filter: blur(4px); }
+
+/* highlights */
+.highlights { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 1.5rem; margin: 2.5rem 0; }
+.hl-card { background: white; padding: 1.4rem; border-left-width: 4px; border-left-style: solid; }
+.hl-card .hl-icon { font-size: 1.9rem; margin-bottom: 0.7rem; }
+.hl-card h4 { font-family: 'Playfair Display', serif; font-size: 1.1rem; font-weight: 700; margin-bottom: 0.45rem; }
+.hl-card p { font-size: 0.9rem; color: var(--gris); line-height: 1.65; margin: 0; }
+
+/* footer */
+footer { background: var(--oscuro); color: rgba(249,244,236,0.35); text-align: center; padding: 2.5rem; font-size: 0.82rem; border-top: 3px solid var(--verde); }
+footer strong { color: var(--amarillo); }
+
+/* animaciones */
+@keyframes fadeUp { from { opacity:0; transform:translateY(22px); } to { opacity:1; transform:none; } }
+@keyframes pulse { 0%,100%{opacity:.35} 50%{opacity:1} }
+@keyframes spin { to { transform: rotate(360deg); } }
+.reveal { opacity:0; transform:translateY(28px); transition: opacity .65s ease, transform .65s ease; }
+.reveal.visible { opacity:1; transform:none; }
+
+@media (max-width: 600px) {
+  .cifras-bar { grid-template-columns: repeat(3,1fr); }
+  .fotos-ia { grid-template-columns: 1fr; }
+  .strip { flex-wrap: wrap; }
+  .strip-item { flex: 1 1 45%; }
+  .dpto-hero { padding: 2rem; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV GLOBAL -->
+<nav id="nav-global">
+  <span class="nav-logo" onclick="irHome()">🇧🇴 Bolivia</span>
+  <button class="nav-home-btn" id="btn-volver" onclick="irHome()">← Inicio</button>
+</nav>
+
+<!-- ════════════════════════════════
+     VISTA HOME
+════════════════════════════════ -->
+<div id="vista-home" class="vista activa">
+
+  <section id="hero">
+    <div class="hero-pattern"></div>
+    <div class="bandera"><span class="b1"></span><span class="b2"></span><span class="b3"></span></div>
+    <h1>Boli<em>via</em></h1>
+    <p class="hero-sub">Tierra de contrastes · 9 departamentos</p>
+    <div class="scroll-hint"><div class="scroll-line"></div>explorar</div>
+  </section>
+
+  <div class="cifras-bar">
+    <div class="cifra"><div class="cifra-num">9</div><div class="cifra-label">Departamentos</div></div>
+    <div class="cifra"><div class="cifra-num">12M</div><div class="cifra-label">Habitantes</div></div>
+    <div class="cifra"><div class="cifra-num">1.099</div><div class="cifra-label">Miles km²</div></div>
+    <div class="cifra"><div class="cifra-num">36</div><div class="cifra-label">Lenguas oficiales</div></div>
+    <div class="cifra"><div class="cifra-num">6.542</div><div class="cifra-label">msnm máx.</div></div>
+  </div>
+
+  <div class="intro-section">
+    <span class="eyebrow reveal">Estado Plurinacional de Bolivia</span>
+    <h2 class="reveal">Un país de alturas infinitas y selvas profundas</h2>
+    <p class="reveal">Bolivia es uno de los países más biodiversos del mundo, con paisajes que van desde el altiplano andino hasta las llanuras amazónicas. Sus 9 departamentos encierran culturas milenarias, recursos naturales únicos y una historia extraordinaria.</p>
+  </div>
+
+  <section class="dptos-section">
+    <div class="dptos-header reveal">
+      <span class="eyebrow">Explora Bolivia</span>
+      <h2>Los 9 Departamentos</h2>
+    </div>
+    <div class="grid-dptos" id="grid-dptos"></div>
+  </section>
+
+  <footer>
+    <p>Hecho con ❤️ para conocer <strong>Bolivia</strong> · Estado Plurinacional de Bolivia</p>
+  </footer>
+</div>
+
+<!-- ════════════════════════════════
+     VISTA DEPARTAMENTO
+════════════════════════════════ -->
+<div id="vista-dpto" class="vista">
+  <div class="dpto-hero" id="dpto-hero">
+    <span class="dpto-hero-icon" id="dpto-icon"></span>
+    <div class="dpto-hero-content">
+      <div class="dpto-hero-eyebrow" id="dpto-eyebrow">Departamento de Bolivia</div>
+      <h2 id="dpto-nombre"></h2>
+      <div class="dpto-hero-cap" id="dpto-capital"></div>
+    </div>
+  </div>
+
+  <div class="strip" id="dpto-strip"></div>
+
+  <div class="dpto-content">
+    <h3 id="dpto-h1"></h3>
+    <p id="dpto-p1"></p>
+    <p id="dpto-p2"></p>
+
+    <div class="divider"></div>
+    <h3 id="dpto-h2">Imágenes generadas por IA</h3>
+    <div class="fotos-ia" id="fotos-ia">
+      <div class="foto-ia-wrap" id="foto1-wrap">
+        <div class="foto-ia-loading"><div class="spinner"></div><span>Generando imagen...</span></div>
+      </div>
+      <div class="foto-ia-wrap" id="foto2-wrap">
+        <div class="foto-ia-loading"><div class="spinner"></div><span>Generando imagen...</span></div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+    <h3>Lugares destacados</h3>
+    <div class="highlights" id="dpto-highlights"></div>
+
+    <div class="divider"></div>
+    <h3 id="dpto-h3"></h3>
+    <p id="dpto-p3"></p>
+  </div>
+
+  <footer>
+    <p><span style="cursor:pointer;color:#F4C531;" onclick="irHome()">← Regresar a Bolivia</span> &nbsp;|&nbsp; <strong>Bolivia</strong> — Todos los departamentos</p>
+  </footer>
+</div>
+
+<script>
+// ══════════════════════════════════════════
+//  DATOS DE LOS 9 DEPARTAMENTOS
+// ══════════════════════════════════════════
+const DPTOS = [
+  {
+    id: 'chuquisaca',
+    nombre: 'Chuquisaca',
+    capital: 'Sucre',
+    subtitulo: 'La Ciudad Blanca · Patrimonio UNESCO',
+    emoji: '⛪',
+    accent: '#8B5E3C',
+    accentLight: '#F5C18A',
+    bgClass: 'bg-chuquisaca',
+    gradHero: 'linear-gradient(135deg, #FDE8CC 0%, #E8C090 55%, #C8A060 100%)',
+    stripBg: '#8B5E3C',
+    stats: ['51.524 km²','~650.000','2.810 msnm','10 provincias'],
+    desc: 'La cuna de la independencia boliviana, hogar de la ciudad blanca y colonial de Sucre, Patrimonio de la Humanidad.',
+    h1: 'Historia e identidad',
+    p1: 'Chuquisaca es uno de los departamentos más históricos de Bolivia. Su capital, Sucre, fue el escenario donde se firmó el acta de independencia de Bolivia el 6 de agosto de 1825. La ciudad, conocida como "La Ciudad Blanca" por sus edificaciones coloniales encaladas, fue declarada Patrimonio Cultural de la Humanidad por la UNESCO en 1991.',
+    p2: 'El departamento fue el centro intelectual y político del Alto Perú colonial, albergando la primera universidad de América del Sur —la Universidad de San Francisco Xavier, fundada en 1624— y la Real Audiencia de Charcas, uno de los principales centros de poder colonial.',
+    highlights: [
+      { icon:'🏛️', titulo:'Sucre — Patrimonio UNESCO', txt:'La capital constitucional de Bolivia conserva una arquitectura colonial única. Su centro histórico con la Casa de la Libertad es imprescindible.' },
+      { icon:'🦕', titulo:'Cal Orcko', txt:'La pared de roca más grande del mundo con huellas de dinosaurios, con más de 5.000 pisadas de 294 especies distintas.' },
+      { icon:'🎨', titulo:'Tarabuco', txt:'Famoso por su mercado dominical y los tejidos jalq\'a y tarabuqueño, considerados entre los más bellos del mundo andino.' },
+      { icon:'🌿', titulo:'Reserva Iñao', txt:'Área protegida de valles mesotérmicos con alta biodiversidad, bosques nativos y fauna endémica de los Andes.' },
+    ],
+    h3: 'Gastronomía y cultura',
+    p3: 'La gastronomía de Chuquisaca incluye el mondongo chuquisaqueño, la sopa de maní y los chicharrones de cerdo. Las festividades incluyen la Virgen de Guadalupe en septiembre y el carnaval de Sucre, donde las comparsas llenan las calles blancas de color y música folklórica andina.',
+    foto1prompt: 'Oil painting of Sucre Bolivia white colonial architecture cathedral plaza main square Andes mountains background warm afternoon light',
+    foto2prompt: 'Dinosaur footprints Cal Orcko Bolivia fossil rock wall ancient prehistoric large scale dramatic lighting discovery',
+  },
+  {
+    id: 'lapaz',
+    nombre: 'La Paz',
+    capital: 'La Paz',
+    subtitulo: 'Sede de Gobierno · La capital más alta',
+    emoji: '🏔️',
+    accent: '#185FA5',
+    accentLight: '#B5D4F4',
+    bgClass: 'bg-lapaz',
+    gradHero: 'linear-gradient(135deg, #D4E8FF 0%, #90B8E0 55%, #5088C0 100%)',
+    stripBg: '#185FA5',
+    stats: ['133.985 km²','~3,5 M','3.650 msnm','20 provincias'],
+    desc: 'La sede de gobierno más alta del mundo, entre el imponente Illimani y el lago Titicaca, con el sistema de teleférico urbano más extenso del planeta.',
+    h1: 'La ciudad colgada en los Andes',
+    p1: 'La Paz es la sede del gobierno de Bolivia y una de las ciudades más impresionantes del mundo. Enclavada en un cañón a más de 3.600 metros sobre el nivel del mar, con el nevado Illimani (6.438 msnm) vigilando desde el sur, la ciudad es un espectáculo donde conviven rascacielos modernos y mercados indígenas milenarios.',
+    p2: 'El departamento alberga también el Lago Titicaca, el lago navegable más alto del mundo (3.810 msnm), compartido con Perú, y el archipiélago de las Islas del Sol y la Luna, sagradas para la civilización incaica.',
+    highlights: [
+      { icon:'🚡', titulo:'Mi Teleférico', txt:'La red de teleféricos urbanos más extensa del mundo conecta El Alto con La Paz, con vistas panorámicas espectaculares.' },
+      { icon:'🌊', titulo:'Lago Titicaca', txt:'El lago navegable más alto del mundo, con las sagradas Islas del Sol y la Luna y el pueblo de Copacabana en su orilla.' },
+      { icon:'🌙', titulo:'Valle de la Luna', txt:'A 10 km del centro, un paisaje extraterrestre de arcillas erosionadas que forman agujas y laberintos de colores tierra.' },
+      { icon:'🏛️', titulo:'Tiwanaku', txt:'Ruinas preincaicas Patrimonio de la Humanidad, testimonio de una civilización que floreció hace más de 1.500 años.' },
+    ],
+    h3: 'Cultura aymara y gastronomía',
+    p3: 'La gastronomía paceña incluye el fricasé, el chairo, los salteños de la mañana y las anticuchos nocturnos. El Gran Poder, la festividad folklórica más grande de Bolivia, convierte cada año las calles de La Paz en un derroche de color, música y danza que reúne a decenas de miles de personas.',
+    foto1prompt: 'Aerial panoramic view La Paz Bolivia city canyon Illimani snow peak background cable car gondola Andes altitude urban',
+    foto2prompt: 'Lake Titicaca Bolivia sunset golden hour reed boats floating islands Uros totora blue water high altitude',
+  },
+  {
+    id: 'cochabamba',
+    nombre: 'Cochabamba',
+    capital: 'Cochabamba',
+    subtitulo: 'La Ciudad Jardín · Granero de Bolivia',
+    emoji: '🌸',
+    accent: '#1A7A3C',
+    accentLight: '#C0DD97',
+    bgClass: 'bg-cochabamba',
+    gradHero: 'linear-gradient(135deg, #D4EDDA 0%, #90C898 55%, #50A060 100%)',
+    stripBg: '#1A7A3C',
+    stats: ['55.631 km²','~2,1 M','2.558 msnm','16 provincias'],
+    desc: 'El granero de Bolivia, conocida como la "Ciudad Jardín" por su clima primaveral todo el año y la excelencia de su gastronomía.',
+    h1: 'El corazón gastronómico de Bolivia',
+    p1: 'Cochabamba, conocida como la "Ciudad Jardín", es famosa por su clima primaveral durante todo el año y por ser la capital gastronómica de Bolivia. Es el centro geográfico del país y un nudo fundamental de comercio y cultura entre el oriente y el occidente.',
+    p2: 'La estatua del Cristo de la Concordia, una de las más grandes del mundo con 34,2 metros de altura, domina el horizonte desde el Cerro San Pedro y ofrece vistas panorámicas al hermoso valle que rodea la ciudad.',
+    highlights: [
+      { icon:'✝️', titulo:'Cristo de la Concordia', txt:'Más alto que el Cristo Redentor de Río de Janeiro, ofrece vistas espectaculares del valle cochabambino.' },
+      { icon:'🦋', titulo:'Parque Nacional Carrasco', txt:'Paraíso de biodiversidad con bosques nublados, cataratas y el gallito de las rocas como ave emblemática.' },
+      { icon:'🛍️', titulo:'Mercado La Cancha', txt:'El mercado más grande de Bolivia y uno de los mayores de Sudamérica: un laberinto de colores, sabores y artesanía.' },
+      { icon:'🏛️', titulo:'Palacio de Portales', txt:'Joya arquitectónica del empresario minero Simón Patiño, combinando estilos europeos en el corazón de la ciudad.' },
+    ],
+    h3: 'La capital culinaria de Bolivia',
+    p3: 'El silpancho, el soltero de queso, la chicha cochabambina, las humintas y el pique macho son íconos culinarios que han conquistado el paladar boliviano. La Feria de la Chicha y el Festival Gastronómico atraen cada año a miles de visitantes de todo el país y el exterior.',
+    foto1prompt: 'Cochabamba Bolivia valley panoramic view green mountains Cristo Concordia statue on hill tropical climate warm sky',
+    foto2prompt: 'Traditional Bolivian food silpancho chicha corn beer colorful market La Cancha Cochabamba festive cuisine',
+  },
+  {
+    id: 'oruro',
+    nombre: 'Oruro',
+    capital: 'Oruro',
+    subtitulo: 'Capital del Folklore Boliviano',
+    emoji: '🎭',
+    accent: '#534AB7',
+    accentLight: '#CEC8F5',
+    bgClass: 'bg-oruro',
+    gradHero: 'linear-gradient(135deg, #E8E0F5 0%, #C0B0E0 55%, #8870C8 100%)',
+    stripBg: '#534AB7',
+    stats: ['53.588 km²','~550.000','3.706 msnm','16 provincias'],
+    desc: 'Ciudad de tradición minera y folklore vivo. Sede del Carnaval de Oruro, Patrimonio Cultural Inmaterial de la Humanidad.',
+    h1: 'La ciudad del folklore y la minería',
+    p1: 'Oruro está ubicada en el altiplano boliviano a casi 3.700 metros. Su historia está profundamente ligada a la minería de plata y estaño. Hoy es reconocida mundialmente como la capital del folklore boliviano, con danzas que combinan rituales prehispánicos y tradiciones católicas coloniales.',
+    p2: 'El Carnaval de Oruro fue declarado por la UNESCO Obra Maestra del Patrimonio Oral e Intangible de la Humanidad en 2001. Durante el carnaval, cientos de grupos de danzantes recorren sus calles en una explosión de color, música y devoción a la Virgen del Socavón.',
+    highlights: [
+      { icon:'🎪', titulo:'Carnaval de Oruro', txt:'La Diablada, la Morenada y la Llamerada son las danzas más representativas de este carnaval único en el mundo.' },
+      { icon:'⛏️', titulo:'Socavón de la Virgen', txt:'La mina donde apareció la imagen de la Virgen del Socavón, patrona de los mineros y símbolo espiritual del carnaval.' },
+      { icon:'🦩', titulo:'Lago Uru Uru', txt:'Humedal de importancia para aves migratorias, con colonias de flamencos rosados que lo habitan en ciertas épocas.' },
+      { icon:'🎭', titulo:'Museo Etnográfico', txt:'Una de las mejores colecciones de trajes folklóricos, máscaras y objetos rituales del altiplano boliviano.' },
+    ],
+    h3: 'Tradición y gastronomía altiplánica',
+    p3: 'La gastronomía orureña incluye el ají de papalisa, el asado de llama y las humitas. La chicha de maíz y la cerveza artesanal acompañan las festividades. Oruro es también centro de producción de artesanías en tejidos, cerámica y orfebrería de tradición aymara.',
+    foto1prompt: 'Oruro Bolivia carnival Diablada dancers colorful elaborate devil costume masks folklore parade street celebration',
+    foto2prompt: 'Flamingos pink birds lake Uru Uru Oruro Bolivia altiplano high altitude lagoon landscape sunset reflection',
+  },
+  {
+    id: 'potosi',
+    nombre: 'Potosí',
+    capital: 'Potosí',
+    subtitulo: 'La Villa Imperial · Patrimonio UNESCO',
+    emoji: '⛏️',
+    accent: '#BA7517',
+    accentLight: '#FAC775',
+    bgClass: 'bg-potosi',
+    gradHero: 'linear-gradient(135deg, #F5E6D0 0%, #D8B870 55%, #A07830 100%)',
+    stripBg: '#BA7517',
+    stats: ['118.218 km²','~850.000','3.967 msnm','16 provincias'],
+    desc: 'La ciudad imperial que financió al mundo con su plata. El Cerro Rico y la Casa de la Moneda son testigos de una historia única.',
+    h1: 'El cerro que cambió la historia del mundo',
+    p1: 'Potosí fue durante los siglos XVI y XVII la ciudad más grande y rica del Nuevo Mundo, gracias a la plata extraída del Cerro Rico. Se estima que de sus minas salió más de la mitad de la plata en circulación mundial, financiando imperios y cambiando la economía global para siempre.',
+    p2: 'La ciudad conserva un extraordinario patrimonio colonial declarado Patrimonio de la Humanidad por la UNESCO en 1987. Sus calles empedradas, iglesias barrocas y la imponente Casa de la Moneda son testimonios vivos de aquella época de esplendor y también de tragedia humana.',
+    highlights: [
+      { icon:'⛰️', titulo:'Cerro Rico', txt:'El famoso "cerro que come hombres". Hoy se puede visitar sus minas aún activas y conocer la vida de los mineros cooperativistas.' },
+      { icon:'🏛️', titulo:'Casa de la Moneda', txt:'Uno de los edificios coloniales más importantes de América. Aquí se acuñaron monedas que financiaron al Imperio Español por tres siglos.' },
+      { icon:'🧂', titulo:'Salar de Uyuni', txt:'El salar más grande del mundo, a pocas horas de Potosí, es uno de los destinos más visitados de Bolivia y reservorio de litio.' },
+      { icon:'⛪', titulo:'Iglesias barrocas', txt:'Potosí cuenta con más de 30 templos coloniales con un mestizaje arquitectónico único entre el barroco europeo y el arte andino.' },
+    ],
+    h3: 'Patrimonio vivo y gastronomía potosina',
+    p3: 'La gastronomía de Potosí incluye el thimpu, la sopa de maní y el mondongo potosino. La k\'alaphurca, una sopa cocida con piedras volcánicas calientes, es una experiencia culinaria única. La tradición minera se refleja en la cultura local con la veneración al Tío, espíritu protector de las minas.',
+    foto1prompt: 'Cerro Rico mountain Potosi Bolivia colonial city below red mountain silver mine dramatic sky clouds UNESCO heritage',
+    foto2prompt: 'Salar de Uyuni Bolivia salt flat infinite mirror reflection sky perfect symmetry white landscape hexagonal patterns',
+  },
+  {
+    id: 'tarija',
+    nombre: 'Tarija',
+    capital: 'Tarija',
+    subtitulo: 'La Andalucía Boliviana',
+    emoji: '🍷',
+    accent: '#993556',
+    accentLight: '#F4C0D1',
+    bgClass: 'bg-tarija',
+    gradHero: 'linear-gradient(135deg, #FFE4E4 0%, #F09898 55%, #D05858 100%)',
+    stripBg: '#993556',
+    stats: ['37.623 km²','~560.000','1.866 msnm','6 provincias'],
+    desc: 'La "Andalucía boliviana", famosa por sus vinos y singani de altura, con paisajes de viñedos en los valles del sur.',
+    h1: 'Vinos, chapacos y valles del sur',
+    p1: 'Tarija es el departamento más meridional de Bolivia, conocido como "La Andalucía boliviana" por su clima templado y arquitectura colonial. Es famosa por sus vinos y singani producidos en viñedos de altura entre 1.600 y 2.200 msnm, considerados entre los más elevados del mundo.',
+    p2: 'Los "chapacos", como se llaman los tarijeños, tienen tradiciones, música y gastronomía propias que los distinguen del resto del país. La Fiesta de la Vendimia celebra cada año la cosecha de la uva con desfiles, música y danza tradicional chapaca.',
+    highlights: [
+      { icon:'🍇', titulo:'Viñedos de altura', txt:'Los viñedos tarijeños entre 1.600 y 2.200 msnm producen vinos de altura con características únicas en el mundo vinícola.' },
+      { icon:'🦕', titulo:'Museo Paleontológico', txt:'Tarija alberga uno de los yacimientos de megafauna pleistocénica más importantes, con restos de mastodontes y gliptodontes.' },
+      { icon:'🏞️', titulo:'Cañón del Pilcomayo', txt:'Espectacular formación de rocas rojizas ideal para turismo de aventura y observación de flora y fauna del chaco boliviano.' },
+      { icon:'⛪', titulo:'Catedral de Tarija', txt:'La hermosa catedral neoclásica domina la plaza Luis de Fuentes, corazón de una ciudad colonial de gran encanto.' },
+    ],
+    h3: 'Cultura chapaca y sabores del sur',
+    p3: 'La gastronomía tarijeña incluye el ranga-ranga, el saice chapaco y el empanadón. La chicha y el singani acompañan cualquier celebración. La Fiesta de San Roque en septiembre es la celebración más importante del año, con la adoración del patrono de los perros en procesiones y festividades únicas.',
+    foto1prompt: 'Tarija Bolivia vineyard wine grapes harvest high altitude valley mountains sunset golden hour Andean wine region',
+    foto2prompt: 'Mastodon mammoth skeleton fossil Tarija Bolivia paleontology museum prehistoric megafauna South America',
+  },
+  {
+    id: 'santacruz',
+    nombre: 'Santa Cruz',
+    capital: 'Santa Cruz de la Sierra',
+    subtitulo: 'El Motor Económico de Bolivia',
+    emoji: '🌿',
+    accent: '#3B6D11',
+    accentLight: '#C0DD97',
+    bgClass: 'bg-santacruz',
+    gradHero: 'linear-gradient(135deg, #E8F5E9 0%, #A0D0A0 55%, #60A060 100%)',
+    stripBg: '#3B6D11',
+    stats: ['370.621 km²','~3,8 M','416 msnm','15 provincias'],
+    desc: 'El motor económico de Bolivia. Una metrópoli vibrante rodeada de bosques chiquitanos, misiones jesuíticas y llanuras amazónicas.',
+    h1: 'La capital económica de Bolivia',
+    p1: 'Santa Cruz de la Sierra es la ciudad más grande y dinámica de Bolivia, y su motor económico. Ubicada en las llanuras orientales con clima tropical, es el principal centro de agroindustria, comercio y exportación. Su cultura extrovertida y festiva contrasta con el carácter más sobrio del altiplano.',
+    p2: 'El departamento alberga la mayor diversidad de ecosistemas del país, desde el Pantanal hasta la Amazonía, pasando por el bosque seco chiquitano. Las Misiones Jesuíticas de Chiquitos, Patrimonio de la Humanidad, son uno de los conjuntos arquitectónicos barrocos más importantes de América.',
+    highlights: [
+      { icon:'⛪', titulo:'Misiones Jesuíticas', txt:'Seis pueblos misioneros del siglo XVII-XVIII declarados Patrimonio de la Humanidad. San José de Chiquitos es el más impresionante.' },
+      { icon:'🐆', titulo:'Parque Nacional Amboró', txt:'Santuario de biodiversidad donde convergen ecosistemas andinos, amazónicos y del chaco con biodiversidad excepcional.' },
+      { icon:'🌊', titulo:'Pantanal boliviano', txt:'La porción boliviana del Pantanal ofrece avistamiento de jaguares, caimanes y miles de aves en humedales únicos.' },
+      { icon:'🎵', titulo:'Festival de Música Barroca', txt:'Cada dos años, las misiones se llenan de música barroca con violines chiquitanos, expresión musical única en el mundo.' },
+    ],
+    h3: 'Cultura camba y gastronomía oriental',
+    p3: 'La gastronomía cruceña incluye el majadito, el locro, el cuñapé y el masaco. El Carnaval de Santa Cruz es una de las celebraciones más alegres del país, con comparsas tropicales y música cumbia. La ciudad es conocida también por su cosmopolitismo, vida nocturna y modernidad que conviven con tradiciones profundas.',
+    foto1prompt: 'Jesuit missions Chiquitos Bolivia San Jose colonial baroque church facade tropical forest UNESCO world heritage',
+    foto2prompt: 'Jaguar rainforest Amazon Bolivia Amboro national park wild jungle dense tropical vegetation wildlife big cat',
+  },
+  {
+    id: 'beni',
+    nombre: 'Beni',
+    capital: 'Trinidad',
+    subtitulo: 'El Corazón de la Amazonía Boliviana',
+    emoji: '🐊',
+    accent: '#0F6E56',
+    accentLight: '#9FE1CB',
+    bgClass: 'bg-beni',
+    gradHero: 'linear-gradient(135deg, #E0F7FA 0%, #88D0D8 55%, #30A8B8 100%)',
+    stripBg: '#0F6E56',
+    stats: ['213.564 km²','~500.000','237 msnm','8 provincias'],
+    desc: 'El corazón de la Amazonía boliviana, un paraíso de biodiversidad con enormes llanos inundables, ríos y fauna excepcional.',
+    h1: 'El paraíso amazónico de Bolivia',
+    p1: 'El Beni es el segundo departamento más grande de Bolivia y uno de los territorios más biodiversos del planeta. Sus enormes llanuras amazónicas, atravesadas por el río Mamoré, se inundan cada temporada de lluvias creando un ecosistema único que alberga una fauna extraordinaria.',
+    p2: 'La capital, Trinidad, es una ciudad tropical que vive al ritmo del río. Los pueblos indígenas mojeños, chimanes y yuracarés conservan tradiciones, lenguas y conocimientos ancestrales sobre la selva amazónica, constituyendo un patrimonio cultural vivo de inmensa riqueza.',
+    highlights: [
+      { icon:'🐬', titulo:'Delfín rosado del Mamoré', txt:'El río Mamoré alberga poblaciones del delfín de río amazónico (bufeo), uno de los mamíferos acuáticos más emblemáticos.' },
+      { icon:'🦜', titulo:'Reserva de la Biosfera Beni', txt:'Una de las reservas más importantes de Bolivia, con jaguares, tapires, anacondas y miles de especies de aves.' },
+      { icon:'🛶', titulo:'Ríos amazónicos', txt:'Los grandes ríos del Beni son autopistas fluviales y destinos de pesca deportiva con especies como el dorado y el paiche.' },
+      { icon:'🎊', titulo:'Trinidad — Ciudad de Motos', txt:'La capital beniense es famosa por sus miles de motocicletas que sustituyen al automóvil como transporte principal.' },
+    ],
+    h3: 'Cultura amazónica y gastronomía del llano',
+    p3: 'La gastronomía beniense está dominada por productos del río y la selva: surubí, paiche, pato silvestre. El masaco de plátano, el caldo de baba y el chicharrón de lagarto son platos típicos. Las festividades indígenas como el Cabildo Indigenal de Trinidad conservan rituales y danzas prehispánicas de valor incalculable.',
+    foto1prompt: 'Amazon river Bolivia Beni pink river dolphin bufeo tropical lush jungle sunset aerial view waterways flooded plains',
+    foto2prompt: 'Giant river otter Amazon Bolivia Beni wildlife tropical wetlands flooded savanna macaws colorful birds biodiversity',
+  },
+  {
+    id: 'pando',
+    nombre: 'Pando',
+    capital: 'Cobija',
+    subtitulo: 'El Pulmón Verde de Bolivia',
+    emoji: '🌳',
+    accent: '#275E10',
+    accentLight: '#BBDD88',
+    bgClass: 'bg-pando',
+    gradHero: 'linear-gradient(135deg, #E8F5E0 0%, #A0D070 55%, #60A030 100%)',
+    stripBg: '#275E10',
+    stats: ['63.827 km²','~150.000','270 msnm','5 provincias'],
+    desc: 'El departamento más pequeño y selvático, cubierto casi en su totalidad por la Amazonía y rico en castaña y biodiversidad.',
+    h1: 'La Amazonía más pura de Bolivia',
+    p1: 'Pando es el departamento más pequeño y menos poblado de Bolivia, pero uno de los más extraordinarios ecológicamente. Cubierto casi en su totalidad por la selva amazónica, es el pulmón verde del país y uno de los territorios con mayor densidad de biodiversidad por kilómetro cuadrado del planeta.',
+    p2: 'Su capital, Cobija, es una ciudad fronteriza con Brasil que ha crecido gracias al comercio internacional. La economía se basa principalmente en la extracción y exportación de castaña amazónica (Bertholletia excelsa), conocida en el mundo como "nuez de Brasil", actividad que mantiene la selva en pie.',
+    highlights: [
+      { icon:'🌰', titulo:'Castaña amazónica', txt:'Pando es el mayor productor de castaña del mundo. Su recolección es la actividad económica más importante y sostenible del departamento.' },
+      { icon:'🦎', titulo:'Reserva Manuripi-Heath', txt:'Una de las reservas más prístinas de Bolivia, con nutrias gigantes, garzas amazónicas y miles de especies sin catalogar.' },
+      { icon:'🌊', titulo:'Río Madre de Dios', txt:'Uno de los grandes ríos amazónicos que atraviesa Pando, ideal para pesca deportiva y turismo de naturaleza y aventura.' },
+      { icon:'🌿', titulo:'Selva virgen', txt:'Pando conserva extensas áreas de selva amazónica prístina con árboles centenarios de caoba, cedro y una biodiversidad asombrosa.' },
+    ],
+    h3: 'Cultura de frontera y sabores amazónicos',
+    p3: 'La gastronomía de Pando combina influencias bolivianas y brasileñas: tambaqui a la brasa, tucunaré frito, tacacho con cecina y frutas exóticas como el asaí, cupuazú y camu-camu. Cobija es también destino de compras gracias a su zona franca fronteriza, con productos brasileños a precios competitivos.',
+    foto1prompt: 'Amazon rainforest canopy Pando Bolivia aerial view dense virgin jungle Brazil nut trees tropical biodiversity pristine',
+    foto2prompt: 'Brazil nut harvest Amazon Bolivia indigenous collector baskets castanha selva tropical sustainable economy forest',
+  },
+];
+
+// ══════════════════════════════════════════
+//  CONSTRUIR GRID DE TARJETAS
+// ══════════════════════════════════════════
+const grid = document.getElementById('grid-dptos');
+DPTOS.forEach(d => {
+  const card = document.createElement('div');
+  card.className = 'dpto-card reveal';
+  card.innerHTML = `
+    <div class="dcard-bg ${d.bgClass}">
+      <div class="dcard-overlay"></div>
+      <span class="dcard-emoji">${d.emoji}</span>
+    </div>
+    <div class="dcard-body">
+      <div class="dcard-capital">Capital · ${d.capital}</div>
+      <div class="dcard-name">${d.nombre}</div>
+      <p class="dcard-desc">${d.desc}</p>
+      <span class="dcard-arrow">Ver más →</span>
+    </div>`;
+  card.onclick = () => abrirDpto(d.id);
+  grid.appendChild(card);
+});
+
+// ══════════════════════════════════════════
+//  NAVEGACIÓN SPA
+// ══════════════════════════════════════════
+function irHome() {
+  document.getElementById('vista-home').classList.add('activa');
+  document.getElementById('vista-dpto').classList.remove('activa');
+  document.getElementById('btn-volver').classList.remove('visible');
+  window.scrollTo(0,0);
+}
+
+async function abrirDpto(id) {
+  const d = DPTOS.find(x => x.id === id);
+  if (!d) return;
+
+  // Ocultar home, mostrar dpto
+  document.getElementById('vista-home').classList.remove('activa');
+  document.getElementById('vista-dpto').classList.add('activa');
+  document.getElementById('btn-volver').classList.add('visible');
+  window.scrollTo(0,0);
+
+  // Rellenar hero
+  const hero = document.getElementById('dpto-hero');
+  hero.style.background = d.gradHero;
+  document.getElementById('dpto-icon').textContent = d.emoji;
+  document.getElementById('dpto-eyebrow').style.color = d.accent;
+  document.getElementById('dpto-nombre').textContent = d.nombre;
+  document.getElementById('dpto-capital').textContent = `Capital: ${d.capital} — ${d.subtitulo}`;
+
+  // Strip
+  const strip = document.getElementById('dpto-strip');
+  const labels = ['Superficie','Población','Altitud capital','División'];
+  strip.style.background = d.stripBg;
+  strip.innerHTML = d.stats.map((v,i) => `
+    <div class="strip-item">
+      <div class="strip-label">${labels[i]}</div>
+      <div class="strip-val" style="color:#F9F4EC">${v}</div>
+    </div>`).join('');
+
+  // Textos
+  document.getElementById('dpto-h1').textContent = d.h1;
+  document.getElementById('dpto-h1').style.color = d.oscuro;
+  document.querySelectorAll('.dpto-content h3').forEach(h => {
+    h.style.setProperty('--bar-color', d.accent);
+  });
+  document.querySelectorAll('#dpto-content .dpto-content h3::after');
+  document.getElementById('dpto-p1').textContent = d.p1;
+  document.getElementById('dpto-p2').textContent = d.p2;
+  document.getElementById('dpto-h3').textContent = d.h3;
+  document.getElementById('dpto-p3').textContent = d.p3;
+
+  // Subrayados dinámicos
+  document.querySelectorAll('.dpto-content h3').forEach(h => {
+    h.style.borderBottomColor = 'none';
+  });
+  // Aplicar color accent a ::after via CSS var en style attribute
+  const style = document.getElementById('dpto-accent-style') || (() => {
+    const s = document.createElement('style'); s.id='dpto-accent-style'; document.head.appendChild(s); return s;
+  })();
+  style.textContent = `.dpto-content h3::after { background: ${d.accent} !important; }
+    .hl-card { border-left-color: ${d.accent} !important; }`;
+
+  // Highlights
+  const hlWrap = document.getElementById('dpto-highlights');
+  hlWrap.innerHTML = d.highlights.map(h => `
+    <div class="hl-card">
+      <div class="hl-icon">${h.icon}</div>
+      <h4>${h.titulo}</h4>
+      <p>${h.txt}</p>
+    </div>`).join('');
+
+  // Reset fotos
+  const f1 = document.getElementById('foto1-wrap');
+  const f2 = document.getElementById('foto2-wrap');
+  f1.innerHTML = `<div class="foto-ia-loading"><div class="spinner"></div><span>Generando imagen con IA...</span></div>`;
+  f2.innerHTML = `<div class="foto-ia-loading"><div class="spinner"></div><span>Generando imagen con IA...</span></div>`;
+
+  // Generar imágenes con IA en paralelo
+  generarImagen(d.foto1prompt, f1, `${d.nombre} — paisaje principal`);
+  generarImagen(d.foto2prompt, f2, `${d.nombre} — detalle cultural`);
+}
+
+// ══════════════════════════════════════════
+//  GENERACIÓN DE IMÁGENES CON IA
+// ══════════════════════════════════════════
+async function generarImagen(prompt, wrapper, label) {
+  try {
+    const resp = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        model: 'claude-sonnet-4-20250514',
+        max_tokens: 1024,
+        messages: [{
+          role: 'user',
+          content: `Generate an SVG illustration (800x600) that visually represents: "${prompt}". 
+Create a detailed, artistic, colorful SVG scene. Include sky, landscape elements, main subject, and atmospheric details. 
+Use vibrant colors appropriate to the subject. Make it look like a beautiful travel illustration or painting.
+Return ONLY the raw SVG code starting with <svg, no explanation, no markdown.`
+        }]
+      })
+    });
+    const data = await resp.json();
+    const text = data.content?.map(c => c.text || '').join('') || '';
+    const svgMatch = text.match(/<svg[\s\S]*<\/svg>/i);
+    if (svgMatch) {
+      wrapper.innerHTML = `
+        <div style="width:100%;height:100%;overflow:hidden;display:flex;align-items:center;justify-content:center;background:#f0ebe3;">
+          ${svgMatch[0]}
+        </div>
+        <div class="foto-ia-label">✦ Ilustración generada por IA · ${label}</div>`;
+      wrapper.querySelector('svg').style.cssText = 'width:100%;height:100%;object-fit:cover;';
+    } else {
+      throw new Error('No SVG');
+    }
+  } catch(e) {
+    // fallback: imagen de placeholder elegante
+    wrapper.innerHTML = `
+      <div style="width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;background:linear-gradient(135deg,#f0ebe3,#e8dfd0);gap:12px;padding:1.5rem;text-align:center;">
+        <div style="font-size:3rem;opacity:0.4;">🖼️</div>
+        <p style="font-size:0.8rem;color:#6B6560;line-height:1.5;font-family:'Crimson Pro',serif;">${label}</p>
+        <p style="font-size:0.7rem;color:#9B9590;letter-spacing:1px;">Ilustración IA no disponible</p>
+      </div>
+      <div class="foto-ia-label">✦ ${label}</div>`;
+  }
+}
+
+// ══════════════════════════════════════════
+//  SCROLL REVEAL
+// ══════════════════════════════════════════
+const observer = new IntersectionObserver(entries => {
+  entries.forEach((entry, i) => {
+    if (entry.isIntersecting) setTimeout(() => entry.target.classList.add('visible'), i * 55);
+  });
+}, { threshold: 0.08 });
+
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+// Re-observar cuando se añaden tarjetas
+setTimeout(() => {
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+}, 100);
+</script>
+</body>
+</html>
